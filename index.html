@@ -562,7 +562,7 @@ body.modo-asas .logo-text{font-size:1.25rem;color:var(--brown);}
   <div class="card">
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Data</th><th>Evento / Local</th><th>Entidade</th><th>Terapeutas</th><th>Pessoas</th><th>Atend.</th><th>Alimentos</th><th></th></tr></thead>
+        <thead><tr><th>Data</th><th>Evento / Local</th><th>Entidade</th><th>Terapeutas</th><th>Pessoas</th><th>Atend.</th><th>Alimentos</th><th>Dinheiro</th><th></th></tr></thead>
         <tbody id="tbodyAsasEventos"></tbody>
       </table>
     </div>
@@ -675,7 +675,7 @@ body.modo-asas .logo-text{font-size:1.25rem;color:var(--brown);}
         <div class="form-group"><label>Local / Nome do Evento</label><input type="text" id="aeNome" placeholder="Opcional"></div>
       </div>
       <div class="form-group">
-        <label>Entidade que recebeu os alimentos</label>
+        <label>Entidade que recebeu as doações</label>
         <input type="text" id="aeEntidade" list="aeEntidadesList" placeholder="Nome da entidade" autocomplete="off">
         <datalist id="aeEntidadesList"></datalist>
       </div>
@@ -685,6 +685,7 @@ body.modo-asas .logo-text{font-size:1.25rem;color:var(--brown);}
           <select id="aeAlimUn"><option value="kg">kg</option><option value="un">itens / unidades</option><option value="cestas">cestas básicas</option></select>
         </div>
       </div>
+      <div class="form-group"><label>Dinheiro arrecadado (R$)</label><input type="number" id="aeDinheiro" min="0" step="0.01" placeholder="0,00"></div>
 
       <div style="border-top:1px solid var(--border);padding-top:1rem;">
         <div class="flex-between mb-2">
@@ -2509,7 +2510,8 @@ function asasCalc(evs){
     if(q>0){const u=e.alimentosUn||'kg';alim[u]=(alim[u]||0)+q;}
     (e.terapeutas||[]).forEach(t=>terapIds.add(t.id));
   });
-  return {pessoas,porTerapia,atend,alim,terapIds};
+  const dinheiro=evs.reduce((s,e)=>s+(+e.dinheiro||0),0);
+  return {pessoas,porTerapia,atend,alim,terapIds,dinheiro};
 }
 
 // ── Perfil do cliente (parte Asas) ──
@@ -2699,7 +2701,7 @@ async function abrirModalAsasEvento(id){
   const [evs]=await Promise.all([dbGetAll('asas_eventos'), carregarTerapeutas(), carregarClientes()]);
   hideLoading();
   _aeAtend=[]; _aeTerapeutas=new Set();
-  ['aeNome','aeEntidade','aeAlimQtd','aeObs'].forEach(k=>document.getElementById(k).value='');
+  ['aeNome','aeEntidade','aeAlimQtd','aeDinheiro','aeObs'].forEach(k=>document.getElementById(k).value='');
   document.getElementById('aeData').value=new Date().toISOString().split('T')[0];
   document.getElementById('aeAlimUn').value='kg';
   document.getElementById('aeEditId').value='';
@@ -2715,6 +2717,7 @@ async function abrirModalAsasEvento(id){
       document.getElementById('aeEntidade').value=e.entidade||'';
       document.getElementById('aeAlimQtd').value=e.alimentosQtd||'';
       document.getElementById('aeAlimUn').value=e.alimentosUn||'kg';
+      document.getElementById('aeDinheiro').value=e.dinheiro||'';
       document.getElementById('aeObs').value=e.obs||'';
       _aeTerapeutas=new Set((e.terapeutas||[]).map(t=>t.id));
       _aeAtend=(e.atendimentos||[]).map(a=>({clienteId:a.clienteId||'',clienteNome:a.clienteNome||'',digitado:a.clienteNome||'',terapias:[...(a.terapias||[])]}));
@@ -2934,6 +2937,7 @@ async function salvarAsasEvento(){
     entidade:document.getElementById('aeEntidade').value.trim(),
     alimentosQtd:+document.getElementById('aeAlimQtd').value||0,
     alimentosUn:document.getElementById('aeAlimUn').value||'kg',
+    dinheiro:Math.round((+document.getElementById('aeDinheiro').value||0)*100)/100,
     terapeutas, atendimentos,
     obs:document.getElementById('aeObs').value.trim()
   };
@@ -2965,7 +2969,7 @@ async function renderAsasEventos(){
   const mes=document.getElementById('asasEvMes')?.value||'';
   const lista=evsAll.filter(e=>!mes||(e.data||'').startsWith(mes)).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
   const tbody=document.getElementById('tbodyAsasEventos');
-  if(!lista.length){tbody.innerHTML=`<tr><td colspan="8"><div class="empty"><div class="empty-icon">🕊</div><p>Nenhum evento registrado.</p></div></td></tr>`;return;}
+  if(!lista.length){tbody.innerHTML=`<tr><td colspan="9"><div class="empty"><div class="empty-icon">🕊</div><p>Nenhum evento registrado.</p></div></td></tr>`;return;}
   tbody.innerHTML=lista.map(e=>{
     const c=asasCalc([e]);
     return `<tr>
@@ -2976,6 +2980,7 @@ async function renderAsasEventos(){
       <td style="font-size:.82rem;">${c.pessoas.size}</td>
       <td style="font-weight:600;color:var(--green);">${c.atend}</td>
       <td style="font-size:.82rem;">${fmtAlimEvento(e)}</td>
+      <td style="font-size:.82rem;">${(+e.dinheiro||0)>0?fmtBRL(e.dinheiro):'—'}</td>
       <td class="tag-actions">
         <button class="btn btn-ghost btn-sm" onclick="abrirModalAsasEvento('${e.id}')">✏️</button>
         <button class="btn btn-danger" onclick="excluirAsasEvento('${e.id}')">✕</button>
@@ -2991,7 +2996,7 @@ async function abrirAsasDetalhe(id){
   document.getElementById('modalAsasDetalheTitulo').textContent=e.nome||'Evento Asas do Bem';
   const atend=(e.atendimentos||[]).slice().sort((a,b)=>(a.clienteNome||'').localeCompare(b.clienteNome||''));
   document.getElementById('modalAsasDetalheConteudo').innerHTML=`
-    <div style="font-size:.82rem;color:var(--taupe);margin-bottom:1rem;">📅 ${fmtDate(e.data)}${e.entidade?` · 🤲 ${esc(e.entidade)}`:''}${(+e.alimentosQtd||0)>0?` · 🥫 ${fmtAlimEvento(e)}`:''}</div>
+    <div style="font-size:.82rem;color:var(--taupe);margin-bottom:1rem;">📅 ${fmtDate(e.data)}${e.entidade?` · 🤲 ${esc(e.entidade)}`:''}${(+e.alimentosQtd||0)>0?` · 🥫 ${fmtAlimEvento(e)}`:''}${(+e.dinheiro||0)>0?` · 💰 ${fmtBRL(e.dinheiro)}`:''}</div>
     <div class="stats-grid" style="margin-bottom:1rem;">
       <div class="stat-card"><div class="stat-label">Pessoas</div><div class="stat-value">${c.pessoas.size}</div></div>
       <div class="stat-card"><div class="stat-label">Atendimentos</div><div class="stat-value">${c.atend}</div></div>
@@ -3012,10 +3017,10 @@ async function exportarAsasCSV(){
   const evsAll=await dbGetAll('asas_eventos');
   const mes=document.getElementById('asasEvMes')?.value||'';
   const evs=evsAll.filter(e=>!mes||(e.data||'').startsWith(mes)).sort((a,b)=>(a.data||'').localeCompare(b.data||''));
-  const lines=['Data,Local/Evento,Entidade,Alimentos,Unidade,Terapeutas,Pessoas atendidas,Atendimentos'];
+  const lines=['Data,Local/Evento,Entidade,Alimentos,Unidade,Dinheiro (R$),Terapeutas,Pessoas atendidas,Atendimentos'];
   evs.forEach(e=>{
     const c=asasCalc([e]);
-    lines.push([e.data,e.nome||'',e.entidade||'',e.alimentosQtd||0,ALIM_UN[e.alimentosUn||'kg'],(e.terapeutas||[]).map(t=>t.nome).join('; '),c.pessoas.size,c.atend].map(csvCell).join(','));
+    lines.push([e.data,e.nome||'',e.entidade||'',e.alimentosQtd||0,ALIM_UN[e.alimentosUn||'kg'],(+e.dinheiro||0).toFixed(2).replace('.',','),(e.terapeutas||[]).map(t=>t.nome).join('; '),c.pessoas.size,c.atend].map(csvCell).join(','));
   });
   const blob=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8;'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -3041,6 +3046,7 @@ async function renderAsasDashboard(){
     <div class="stat-card"><div class="stat-label">Atendimentos</div><div class="stat-value">${c.atend}</div><div class="stat-sub">${nPessoas?dec(c.atend/nPessoas):'0'} por pessoa</div></div>
     <div class="stat-card"><div class="stat-label">Média por Evento</div><div class="stat-value">${evs.length?dec(c.atend/evs.length):'0'}</div><div class="stat-sub">atendimentos</div></div>
     <div class="stat-card"><div class="stat-label">Alimentos Arrecadados</div><div class="stat-value" style="font-size:1.3rem;">${fmtAlim(c.alim)}</div><div class="stat-sub">${entidades.size} entidade(s)</div></div>
+    <div class="stat-card"><div class="stat-label">Dinheiro Arrecadado</div><div class="stat-value" style="font-size:1.3rem;">${fmtBRL(c.dinheiro)}</div><div class="stat-sub">${evs.filter(e=>(+e.dinheiro||0)>0).length} evento(s) com doação</div></div>
     <div class="stat-card"><div class="stat-label">Terapeutas</div><div class="stat-value">${c.terapIds.size}</div><div class="stat-sub">${terapeutas.length} cadastrados</div></div>`;
 
   const axis={grid:{color:'rgba(226,217,204,.4)'},ticks:{precision:0,font:{family:'Jost',size:10},color:'#776b5f'}};
@@ -3066,13 +3072,14 @@ async function renderAsasDashboard(){
   evs.forEach(e=>{
     const nome=(e.entidade||'').trim(); if(!nome) return;
     const k=nome.toLowerCase();
-    if(!byEnt[k]) byEnt[k]={nome,n:0,alim:{}};
+    if(!byEnt[k]) byEnt[k]={nome,n:0,alim:{},din:0};
     byEnt[k].n++;
     const q=+e.alimentosQtd||0;
     if(q>0){const u=e.alimentosUn||'kg';byEnt[k].alim[u]=(byEnt[k].alim[u]||0)+q;}
+    byEnt[k].din+=+e.dinheiro||0;
   });
   const entList=Object.values(byEnt).sort((a,b)=>b.n-a.n);
-  document.getElementById('asasEntidades').innerHTML=entList.length?entList.slice(0,6).map((x,i)=>`<div class="rank-item"><div class="rank-num">${i+1}</div><div class="rank-info"><div class="rank-name">${esc(x.nome)}</div><div class="rank-sub">${x.n} evento(s)</div></div><div class="rank-val">${fmtAlim(x.alim)}</div></div>`).join(''):`<div class="empty"><div class="empty-icon">🤲</div><p>Sem doações registradas</p></div>`;
+  document.getElementById('asasEntidades').innerHTML=entList.length?entList.slice(0,6).map((x,i)=>`<div class="rank-item"><div class="rank-num">${i+1}</div><div class="rank-info"><div class="rank-name">${esc(x.nome)}</div><div class="rank-sub">${x.n} evento(s)</div></div><div class="rank-val">${fmtAlim(x.alim)}${x.din>0?`<div style="font-size:.75rem;">${fmtBRL(x.din)}</div>`:''}</div></div>`).join(''):`<div class="empty"><div class="empty-icon">🤲</div><p>Sem doações registradas</p></div>`;
 
   const byTer={};
   evs.forEach(e=>(e.terapeutas||[]).forEach(t=>{
