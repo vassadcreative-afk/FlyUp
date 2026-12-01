@@ -697,7 +697,11 @@ body.modo-asas .logo-text{font-size:1.25rem;color:var(--brown);}
       <div style="border-top:1px solid var(--border);padding-top:1rem;">
         <div class="flex-between mb-2">
           <div class="section-lbl" style="margin:0;">👥 Pessoas atendidas</div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="aeAdicionarPessoa()">+ Adicionar pessoa</button>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('aeImportFile').click()">📥 Importar planilha</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="aeAdicionarPessoa()">+ Adicionar pessoa</button>
+          </div>
+          <input type="file" id="aeImportFile" accept=".xlsx,.xls,.csv,.ods" style="display:none;" onchange="aeImportarArquivo(this)">
         </div>
         <div id="aeAtendList"></div>
         <div class="stat-card mt-2" style="padding:.75rem 1rem;background:var(--gold-pale);">
@@ -713,6 +717,18 @@ body.modo-asas .logo-text{font-size:1.25rem;color:var(--brown);}
     <div class="flex-end gap-1 mt-3">
       <button class="btn btn-ghost" onclick="fecharModal('modalAsasEvento')">Cancelar</button>
       <button class="btn btn-primary" onclick="salvarAsasEvento()">✦ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ASAS · IMPORTAR PLANILHA -->
+<div class="modal-overlay" id="modalAsasImport">
+  <div class="modal" style="max-width:680px;">
+    <div class="modal-title">Importar planilha do evento</div>
+    <div id="aiConteudo"></div>
+    <div class="flex-end gap-1 mt-3">
+      <button class="btn btn-ghost" onclick="fecharModal('modalAsasImport')">Cancelar</button>
+      <button class="btn btn-primary" id="aiConfirmar" onclick="aeConfirmarImport()">✦ Adicionar ao evento</button>
     </div>
   </div>
 </div>
@@ -2706,6 +2722,187 @@ async function abrirModalAsasEvento(id){
   }
   renderAeTerapeutas(); renderAeAtend();
   abrirModal('modalAsasEvento');
+}
+
+// ── IMPORTAR PLANILHA DO EVENTO (Asas) ──
+// Colunas aceitas (cabeçalho na 1ª linha, ordem livre):
+//   Nome (obrigatório) · WhatsApp/Telefone/Celular (opcional) · Terapias (lista separada por vírgula)
+//   ou uma coluna por terapia (Reiki, Apometria...) marcada com X / sim / 1.
+const _norm = s => String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const _digitos = s => String(s==null?'':s).replace(/\D/g,'');
+const _mesmoFone = (a,b) => { a=_digitos(a); b=_digitos(b); if(a.length<8||b.length<8) return false; return a.slice(-8)===b.slice(-8); };
+const AE_TERAPIA_ALIAS = {
+  apometria:['apometria','apo'],
+  reiki:['reiki'],
+  benzimento:['benzimento','benzimentos','benzedura','benzeduras','bencao','benzer'],
+  auriculo:['auriculoterapia','auriculo','auricular','auriculoterapia chinesa'],
+  reflexo:['reflexologia','reflexo','reflexoterapia','reflexologia podal'],
+  baralho:['baralho','baralho cigano','tarot','taro','cartas','leitura de cartas'],
+};
+function aeTerapiaDe(txt){
+  const n=_norm(txt); if(!n) return null;
+  for(const [id,al] of Object.entries(AE_TERAPIA_ALIAS)) if(al.includes(n)) return id;
+  for(const [id,al] of Object.entries(AE_TERAPIA_ALIAS)) if(al.some(a=>a.length>=4&&n.startsWith(a))) return id;
+  return null;
+}
+const _marcado = v => ['x','sim','s','1','ok','✓','✔','yes','y','v','true','verdadeiro'].includes(_norm(v));
+
+let _xlsxPromise=null;
+function carregarXLSX(){
+  if(window.XLSX) return Promise.resolve(window.XLSX);
+  if(!_xlsxPromise) _xlsxPromise=new Promise((res,rej)=>{
+    const sc=document.createElement('script');
+    sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    sc.onload=()=>res(window.XLSX); sc.onerror=()=>{_xlsxPromise=null;rej(new Error('xlsx'));};
+    document.head.appendChild(sc);
+  });
+  return _xlsxPromise;
+}
+
+let _aiLinhas=[];
+async function aeImportarArquivo(input){
+  const file=input.files&&input.files[0]; input.value='';
+  if(!file) return;
+  showLoading();
+  let rows;
+  try{
+    const XLSX=await carregarXLSX();
+    let wb;
+    if(/\.csv$/i.test(file.name)){
+      const buf=await file.arrayBuffer();
+      let txt=new TextDecoder('utf-8').decode(buf);
+      if(txt.includes('�')) txt=new TextDecoder('windows-1252').decode(buf);
+      wb=XLSX.read(txt,{type:'string',raw:true});
+    } else {
+      wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+    }
+    const ws=wb.Sheets[wb.SheetNames[0]];
+    rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});
+  }catch(e){
+    hideLoading();
+    toast('Não consegui ler a planilha. Use .xlsx ou .csv e verifique a conexão.',false);
+    return;
+  }
+  await carregarClientes();
+  hideLoading();
+  rows=(rows||[]).filter(r=>r.some(c=>String(c).trim()!==''));
+  // localiza o cabeçalho (linha com "nome") nas primeiras 10 linhas
+  let hi=-1;
+  for(let i=0;i<Math.min(rows.length,10);i++){ if(rows[i].some(c=>/^nome/.test(_norm(c)))){hi=i;break;} }
+  if(hi<0){ aeMostrarImportErro(); return; }
+  const head=rows[hi].map(_norm);
+  const colNome=head.findIndex(h=>/^nome/.test(h));
+  const colFone=head.findIndex(h=>/whats|wpp|zap|telefone|celular|fone|contato/.test(h));
+  const colTer=head.findIndex(h=>/^terapia|^atendimento|^tratamento/.test(h));
+  const colsTer=[]; head.forEach((h,i)=>{const t=aeTerapiaDe(h); if(t) colsTer.push({i,t});});
+
+  _aiLinhas=[];
+  for(let r=hi+1;r<rows.length;r++){
+    const row=rows[r];
+    const nome=String(row[colNome]||'').trim();
+    const fone=colFone>=0?String(row[colFone]||'').trim():'';
+    if(!nome && !fone) continue;
+    const terapias=[], desconhecidas=[];
+    if(colTer>=0){
+      String(row[colTer]||'').split(/[,;\/\n+|]| e /).map(x=>x.trim()).filter(Boolean).forEach(tok=>{
+        const t=aeTerapiaDe(tok); if(t){ if(!terapias.includes(t)) terapias.push(t);} else desconhecidas.push(tok);
+      });
+    }
+    colsTer.forEach(({i,t})=>{ if(_marcado(row[i]) && !terapias.includes(t)) terapias.push(t); });
+    // procura cliente: 1º pelo telefone, 2º pelo nome exato (sem acento/maiúscula)
+    let cli=null, por='';
+    if(fone) { cli=_todosClientes.find(c=>_mesmoFone(c.wpp,fone)); if(cli) por='WhatsApp'; }
+    if(!cli && nome){
+      const iguais=_todosClientes.filter(c=>_norm(c.nome)===_norm(nome));
+      if(iguais.length) { cli=iguais[0]; por=iguais.length>1?`nome (${iguais.length} cadastros com esse nome)`:'nome'; }
+    }
+    _aiLinhas.push({linha:r+1,nome:nome||(cli&&cli.nome)||'',fone,terapias,desconhecidas,cli,por});
+  }
+  if(!_aiLinhas.length){ aeMostrarImportErro('A planilha não tem nenhuma pessoa abaixo do cabeçalho.'); return; }
+  if(colTer<0 && !colsTer.length) _aiLinhas.forEach(l=>l.semColunaTerapia=true);
+  aeRenderImport();
+}
+
+function aeMostrarImportErro(msg){
+  document.getElementById('aiConteudo').innerHTML=`
+    <p style="font-size:.88rem;margin-bottom:.75rem;">${esc(msg||'Não encontrei a coluna "Nome" na planilha.')}</p>
+    ${aeModeloHtml()}`;
+  document.getElementById('aiConfirmar').style.display='none';
+  abrirModal('modalAsasImport');
+}
+function aeModeloHtml(){
+  return `<div class="stat-card" style="padding:.75rem 1rem;background:var(--gold-pale);font-size:.82rem;line-height:1.5;">
+    <strong>Como montar a planilha</strong> (1ª linha = cabeçalho):<br>
+    <code>Nome | WhatsApp | Terapias</code><br>
+    Ex.: <code>Maria Silva | (11) 98888-7777 | Reiki, Apometria</code><br>
+    Ou uma coluna para cada terapia (Reiki, Apometria, Benzimento, Auriculoterapia, Reflexologia, Baralho) marcada com <strong>X</strong>.<br>
+    <button type="button" class="btn btn-ghost btn-sm mt-1" onclick="aeBaixarModelo()">↓ Baixar planilha modelo</button>
+  </div>`;
+}
+function aeBaixarModelo(){
+  const linhas=[['Nome','WhatsApp','Terapias'],['Maria Silva','(11) 98888-7777','Reiki, Apometria'],['João Souza','','Benzimento']];
+  const blob=new Blob(['﻿'+linhas.map(l=>l.map(csvCell).join(';')).join('\n')],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='modelo-evento-asas-do-bem.csv';a.click();URL.revokeObjectURL(url);
+}
+
+function aeRenderImport(){
+  const enc=_aiLinhas.filter(l=>l.cli).length, novos=_aiLinhas.length-enc;
+  const semTer=_aiLinhas.filter(l=>!l.terapias.length).length;
+  const rows=_aiLinhas.map(l=>`
+    <tr>
+      <td style="color:var(--taupe);font-size:.75rem;">${l.linha}</td>
+      <td><strong>${esc(l.nome)}</strong>${l.fone?`<div style="font-size:.72rem;color:var(--taupe);">${esc(l.fone)}</div>`:''}</td>
+      <td>${l.cli
+        ? `<span class="badge badge-green">✓ Já cadastrada</span><div style="font-size:.7rem;color:var(--taupe);margin-top:.15rem;">por ${esc(l.por)}${_norm(l.cli.nome)!==_norm(l.nome)?' · '+esc(l.cli.nome):''}</div>`
+        : `<span class="badge badge-gold">+ Novo cadastro</span>`}</td>
+      <td>${l.terapias.length?l.terapias.map(terapiaBadge).join(' '):'<span class="badge badge-red">sem terapia</span>'}
+        ${l.desconhecidas.length?`<div style="font-size:.7rem;color:#B71C1C;margin-top:.15rem;">não reconhecido: ${esc(l.desconhecidas.join(', '))}</div>`:''}</td>
+    </tr>`).join('');
+  document.getElementById('aiConteudo').innerHTML=`
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:.75rem;font-size:.85rem;">
+      <div><strong>${_aiLinhas.length}</strong> linhas na planilha</div>
+      <div style="color:var(--green);"><strong>${enc}</strong> já cadastradas</div>
+      <div style="color:var(--gold);"><strong>${novos}</strong> novos cadastros</div>
+      ${semTer?`<div style="color:#B71C1C;"><strong>${semTer}</strong> sem terapia</div>`:''}
+    </div>
+    ${_aiLinhas.some(l=>l.semColunaTerapia)?'<p style="font-size:.8rem;color:#B71C1C;margin-bottom:.5rem;">Não achei coluna de terapias — as pessoas entram sem terapia e você marca no evento.</p>':''}
+    <div class="table-wrap" style="max-height:45vh;overflow:auto;">
+      <table><thead><tr><th>Linha</th><th>Pessoa</th><th>Cadastro</th><th>Terapias</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>
+    <p style="font-size:.78rem;color:var(--taupe);margin-top:.6rem;">Quem já está cadastrado usa o mesmo cadastro (sem duplicar). Depois de adicionar, você ainda pode corrigir tudo na lista do evento antes de salvar.</p>`;
+  document.getElementById('aiConfirmar').style.display='';
+  abrirModal('modalAsasImport');
+}
+
+async function aeConfirmarImport(){
+  if(!_aiLinhas.length){ fecharModal('modalAsasImport'); return; }
+  showLoading();
+  const criados=new Map(); // evita criar a mesma pessoa duas vezes se repetir na planilha
+  let nNovos=0;
+  for(const l of _aiLinhas){
+    let c=l.cli;
+    if(!c){
+      const k=_norm(l.nome)+'|'+_digitos(l.fone).slice(-8);
+      c=criados.get(k);
+      if(!c){
+        c=await dbSave('clientes',{nome:l.nome,nasc:'',cidade:'',wpp:l.fone,email:'',obs:'Cadastrado via planilha do evento (Asas do Bem)',projetos:['asas']});
+        criados.set(k,c); nNovos++;
+      }
+    }
+    // junta com quem já está na lista do evento
+    const ex=_aeAtend.find(r=>r.clienteId===c.id);
+    if(ex){ l.terapias.forEach(t=>{ if(!ex.terapias.includes(t)) ex.terapias.push(t); }); }
+    else _aeAtend.push({clienteId:c.id,clienteNome:c.nome,digitado:c.nome,terapias:[...l.terapias]});
+  }
+  // remove linhas vazias que estavam na lista
+  _aeAtend=_aeAtend.filter(r=>r.clienteId||(r.digitado||'').trim()||r.terapias.length);
+  await carregarClientes();
+  hideLoading();
+  fecharModal('modalAsasImport');
+  renderAeAtend();
+  const n=_aiLinhas.length; _aiLinhas=[];
+  toast(`${n} linha(s) importada(s)${nNovos?` · ${nNovos} novo(s) cadastro(s)`:''}. Confira e clique em Salvar.`);
 }
 
 async function salvarAsasEvento(){
