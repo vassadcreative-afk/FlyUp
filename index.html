@@ -86,6 +86,7 @@ tr:hover td{background:rgba(245,237,214,.2);}
 .badge-blue{background:#EAF0F8;color:var(--blue);}
 .badge-purple{background:#F0EAF8;color:var(--purple);}
 .badge-red{background:#FDECEA;color:#B71C1C;}
+.badge-rose{background:#F8E8EE;color:#A04068;}
 .pay-pix{background:#E8F5E9;color:#2E7D32;}
 .pay-cartao{background:#E3F2FD;color:#1565C0;}
 .pay-dinheiro{background:#FFF8E1;color:#E65100;}
@@ -147,8 +148,20 @@ tr:hover td{background:rgba(245,237,214,.2);}
 .section-lbl{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);font-weight:600;margin:.5rem 0;}
 .pendencia-row{display:flex;align-items:center;gap:.6rem;padding:.5rem .25rem;border-bottom:1px solid rgba(226,217,204,.4);flex-wrap:wrap;}
 .pendencia-row:last-child{border-bottom:none;}
+/* ── PROJETOS / ASAS DO BEM ── */
+body.modo-asas .only-flyup{display:none!important;}
+body:not(.modo-asas) .only-asas{display:none!important;}
+#projetoBar{background:var(--white);border-bottom:1px solid var(--border);padding:.5rem 2rem;display:flex;align-items:center;justify-content:center;gap:.75rem;flex-wrap:wrap;}
+.proj-label{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);font-weight:500;}
+body.modo-asas .logo-text{font-size:1.25rem;color:var(--brown);}
+.ae-row{padding:.75rem;border:1px solid var(--border);border-radius:8px;margin-bottom:.6rem;background:var(--cream);}
+.ae-dd{display:none;position:absolute;top:100%;left:0;right:0;background:var(--white);border:1px solid var(--gold);border-top:none;border-radius:0 0 6px 6px;max-height:200px;overflow-y:auto;z-index:70;box-shadow:var(--shadow-lg);}
+.ae-dd-item{padding:.5rem .8rem;cursor:pointer;font-size:.83rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:.5rem;}
+.ae-dd-item:hover{background:var(--gold-pale);}
+.ae-dd-new{color:var(--green);font-weight:600;}
+.ae-sub{color:var(--taupe);font-size:.72rem;}
 @media(max-width:900px){.charts-grid,.two-col-grid{grid-template-columns:1fr;}.stats-grid{grid-template-columns:repeat(2,1fr);}}
-@media(max-width:640px){header{padding:0 1rem;height:58px;}main{padding:1rem;}nav{display:none;}.hamburger{display:flex;}.mobile-nav{top:58px;}.stats-grid{grid-template-columns:1fr 1fr;gap:.75rem;}.form-grid-2,.form-grid-3{grid-template-columns:1fr;}.filter-bar{flex-direction:column;align-items:stretch;}.filter-bar input,.filter-bar select{width:100%;min-width:unset;}.page-title{font-size:1.5rem;}.stat-value{font-size:1.5rem;}.card{padding:1rem;}.cal-day{min-height:48px;padding:.25rem;}.cal-event-dot{display:none;}.cal-day.has-events::after{content:'●';display:block;font-size:.5rem;color:var(--gold);text-align:center;}.modal{padding:1.25rem;max-width:calc(100vw - 2rem);}#toast{right:1rem;left:1rem;text-align:center;}}
+@media(max-width:640px){header{padding:0 1rem;height:58px;}main{padding:1rem;}nav{display:none;}.hamburger{display:flex;}.mobile-nav{top:58px;}.stats-grid{grid-template-columns:1fr 1fr;gap:.75rem;}.form-grid-2,.form-grid-3{grid-template-columns:1fr;}.filter-bar{flex-direction:column;align-items:stretch;}.filter-bar input,.filter-bar select{width:100%;min-width:unset;}.page-title{font-size:1.5rem;}.stat-value{font-size:1.5rem;}.card{padding:1rem;}.cal-day{min-height:48px;padding:.25rem;}.cal-event-dot{display:none;}.cal-day.has-events::after{content:'●';display:block;font-size:.5rem;color:var(--gold);text-align:center;}.modal{padding:1.25rem;max-width:calc(100vw - 2rem);}#toast{right:1rem;left:1rem;text-align:center;}#projetoBar{padding:.5rem 1rem;}}
 @media(max-width:380px){.stats-grid{grid-template-columns:1fr;}}
 </style>
 </head>
@@ -183,13 +196,17 @@ tr:hover td{background:rgba(245,237,214,.2);}
 
 <header>
   <div class="logo">
-    <svg width="36" height="20" viewBox="0 0 60 30" fill="none">
+    <svg class="only-flyup" width="36" height="20" viewBox="0 0 60 30" fill="none">
       <path d="M2 20 Q15 8 30 12 Q42 4 58 8" stroke="#C9A84C" stroke-width="2" fill="none" stroke-linecap="round"/>
       <path d="M28 12 Q32 18 38 15" stroke="#C9A84C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
     </svg>
-    <span class="logo-text">FLY UP</span>
+    <svg class="only-asas" width="36" height="20" viewBox="0 0 60 30" fill="none">
+      <path d="M2 21 Q15 11 29 18 Q31 19 33 17 Q45 8 58 5" stroke="#2C2420" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M28 18 Q31 24 36 20" stroke="#C9A84C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span class="logo-text" id="logoText">FLY UP</span>
   </div>
-  <nav id="mainNav">
+  <nav id="mainNav" class="only-flyup">
     <button class="nav-btn active" onclick="goTo('dashboard')">Dashboard</button>
     <button class="nav-btn" onclick="goTo('calendario')">Calendário</button>
     <button class="nav-btn" onclick="goTo('clientes')">Clientes</button>
@@ -201,6 +218,12 @@ tr:hover td{background:rgba(245,237,214,.2);}
     <button class="nav-btn" onclick="goTo('servicos')">Serviços</button>
     <button class="nav-btn" onclick="goTo('relatorio')">Relatório</button>
   </nav>
+  <nav id="asasNav" class="only-asas">
+    <button class="nav-btn" onclick="goTo('asas-dashboard')">Dashboard</button>
+    <button class="nav-btn" onclick="goTo('clientes')">Clientes</button>
+    <button class="nav-btn" onclick="goTo('asas-eventos')">Eventos</button>
+    <button class="nav-btn" onclick="goTo('asas-terapeutas')">Terapeutas</button>
+  </nav>
   <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileNav()">
     <span></span><span></span><span></span>
   </button>
@@ -210,17 +233,29 @@ tr:hover td{background:rgba(245,237,214,.2);}
   </div>
 </header>
 
+<div id="projetoBar">
+  <span class="proj-label">Projeto</span>
+  <div class="seg-group" id="segProjeto">
+    <button type="button" class="seg-btn" data-val="flyup" onclick="trocarProjeto('flyup')">✦ Fly Up</button>
+    <button type="button" class="seg-btn" data-val="asas" onclick="trocarProjeto('asas')">🕊 Asas do Bem</button>
+  </div>
+</div>
+
 <div class="mobile-nav" id="mobileNav">
-  <button class="nav-btn" onclick="goTo('dashboard');closeMobileNav()">Dashboard</button>
-  <button class="nav-btn" onclick="goTo('calendario');closeMobileNav()">Calendário</button>
-  <button class="nav-btn" onclick="goTo('clientes');closeMobileNav()">Clientes</button>
-  <button class="nav-btn" onclick="goTo('registro');closeMobileNav()">Registrar</button>
-  <button class="nav-btn" onclick="goTo('eventos');closeMobileNav()">Eventos</button>
-  <button class="nav-btn" onclick="goTo('historico');closeMobileNav()">Histórico</button>
-  <button class="nav-btn" onclick="goTo('saidas');closeMobileNav()">Saídas</button>
-  <button class="nav-btn" onclick="goTo('loja');closeMobileNav()">Loja</button>
-  <button class="nav-btn" onclick="goTo('servicos');closeMobileNav()">Serviços</button>
-  <button class="nav-btn" onclick="goTo('relatorio');closeMobileNav()">Relatório</button>
+  <button class="nav-btn only-flyup" onclick="goTo('dashboard');closeMobileNav()">Dashboard</button>
+  <button class="nav-btn only-flyup" onclick="goTo('calendario');closeMobileNav()">Calendário</button>
+  <button class="nav-btn only-flyup" onclick="goTo('clientes');closeMobileNav()">Clientes</button>
+  <button class="nav-btn only-flyup" onclick="goTo('registro');closeMobileNav()">Registrar</button>
+  <button class="nav-btn only-flyup" onclick="goTo('eventos');closeMobileNav()">Eventos</button>
+  <button class="nav-btn only-flyup" onclick="goTo('historico');closeMobileNav()">Histórico</button>
+  <button class="nav-btn only-flyup" onclick="goTo('saidas');closeMobileNav()">Saídas</button>
+  <button class="nav-btn only-flyup" onclick="goTo('loja');closeMobileNav()">Loja</button>
+  <button class="nav-btn only-flyup" onclick="goTo('servicos');closeMobileNav()">Serviços</button>
+  <button class="nav-btn only-flyup" onclick="goTo('relatorio');closeMobileNav()">Relatório</button>
+  <button class="nav-btn only-asas" onclick="goTo('asas-dashboard');closeMobileNav()">Dashboard</button>
+  <button class="nav-btn only-asas" onclick="goTo('clientes');closeMobileNav()">Clientes</button>
+  <button class="nav-btn only-asas" onclick="goTo('asas-eventos');closeMobileNav()">Eventos</button>
+  <button class="nav-btn only-asas" onclick="goTo('asas-terapeutas');closeMobileNav()">Terapeutas</button>
 </div>
 
 <div class="loading-overlay hidden" id="loadingOverlay">
@@ -343,7 +378,7 @@ tr:hover td{background:rgba(245,237,214,.2);}
   </div>
 </div>
 
-<!-- CLIENTES -->
+<!-- CLIENTES (compartilhado entre os projetos) -->
 <div class="page" id="page-clientes">
   <div class="flex-between mb-3">
     <div><h1 class="page-title">Clientes</h1><p class="page-subtitle">Cadastro e histórico individual</p></div>
@@ -351,7 +386,12 @@ tr:hover td{background:rgba(245,237,214,.2);}
   </div>
   <div id="aniversariosAlert"></div>
   <div class="filter-bar mb-3">
-    <input type="text" id="filtroCliente" placeholder="Buscar por nome, cidade ou e-mail..." oninput="renderClientes()" style="min-width:240px;">
+    <div class="seg-group" id="segCliFiltro">
+      <button type="button" class="seg-btn" data-val="todos" onclick="setFiltroCli('todos')">Todos</button>
+      <button type="button" class="seg-btn" data-val="flyup" onclick="setFiltroCli('flyup')">✦ Fly Up</button>
+      <button type="button" class="seg-btn" data-val="asas" onclick="setFiltroCli('asas')">🕊 Asas do Bem</button>
+    </div>
+    <input type="text" id="filtroCliente" placeholder="Buscar por nome, cidade, e-mail ou WhatsApp..." oninput="renderClientes()" style="min-width:240px;">
     <button class="btn btn-ghost btn-sm" onclick="document.getElementById('filtroCliente').value='';renderClientes()">Limpar</button>
   </div>
   <div class="clientes-grid" id="clientesGrid"></div>
@@ -480,6 +520,64 @@ tr:hover td{background:rgba(245,237,214,.2);}
   <div id="relatorioConteudo"></div>
 </div>
 
+<!-- ═════════ ASAS DO BEM ═════════ -->
+
+<!-- ASAS · DASHBOARD -->
+<div class="page" id="page-asas-dashboard">
+  <div class="flex-between mb-3">
+    <div><h1 class="page-title">Asas do Bem</h1><p class="page-subtitle">Projeto beneficente · Juntos podemos fazer mais</p></div>
+    <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;">
+      <label style="font-size:.72rem;color:var(--taupe);letter-spacing:.08em;text-transform:uppercase;margin:0;">Filtrar mês:</label>
+      <input type="month" id="asasMesFiltro" onchange="renderAsasDashboard()" style="font-size:.82rem;padding:.4rem .75rem;min-width:140px;">
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('asasMesFiltro').value='';renderAsasDashboard()">Todos</button>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="stats-grid" id="asasStatsGrid"></div>
+  <div class="charts-grid">
+    <div class="card"><div class="card-title">Atendimentos por Terapia</div><div class="chart-container"><canvas id="chartAsasTerapia"></canvas></div></div>
+    <div class="card"><div class="card-title">Pessoas e Atendimentos por Evento</div><div class="chart-container"><canvas id="chartAsasEventos"></canvas></div></div>
+  </div>
+  <div class="charts-grid">
+    <div class="card"><div class="card-title">Alimentos por Evento</div><div class="chart-container"><canvas id="chartAsasAlim"></canvas></div></div>
+    <div class="card"><div class="card-title">🤲 Entidades Beneficiadas</div><div id="asasEntidades"></div></div>
+  </div>
+  <div class="two-col-grid">
+    <div class="card"><div class="card-title">🌿 Terapeutas Mais Presentes</div><div id="asasTopTerapeutas"></div></div>
+    <div class="card"><div class="card-title">📅 Últimos Eventos</div><div id="asasUltimosEventos"></div></div>
+  </div>
+</div>
+
+<!-- ASAS · EVENTOS -->
+<div class="page" id="page-asas-eventos">
+  <div class="flex-between mb-3">
+    <div><h1 class="page-title">Eventos</h1><p class="page-subtitle">Asas do Bem · pessoas, atendimentos e doações</p></div>
+    <button class="btn btn-primary" onclick="abrirModalAsasEvento()">+ Novo Evento</button>
+  </div>
+  <div class="filter-bar">
+    <input type="month" id="asasEvMes" onchange="renderAsasEventos()">
+    <button class="btn btn-ghost btn-sm" onclick="document.getElementById('asasEvMes').value='';renderAsasEventos()">Todos</button>
+    <button class="btn btn-ghost btn-sm" onclick="exportarAsasCSV()">↓ CSV</button>
+  </div>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data</th><th>Evento / Local</th><th>Entidade</th><th>Terapeutas</th><th>Pessoas</th><th>Atend.</th><th>Alimentos</th><th></th></tr></thead>
+        <tbody id="tbodyAsasEventos"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ASAS · TERAPEUTAS -->
+<div class="page" id="page-asas-terapeutas">
+  <div class="flex-between mb-3">
+    <div><h1 class="page-title">Terapeutas</h1><p class="page-subtitle">Voluntários do projeto Asas do Bem</p></div>
+    <button class="btn btn-primary" onclick="abrirModalTerapeuta()">+ Novo Terapeuta</button>
+  </div>
+  <div class="store-grid" id="asasTerapeutasGrid"></div>
+</div>
+
 </main>
 
 <!-- MODAL SERVIÇO -->
@@ -566,6 +664,93 @@ tr:hover td{background:rgba(245,237,214,.2);}
   </div>
 </div>
 
+<!-- MODAL ASAS · EVENTO -->
+<div class="modal-overlay" id="modalAsasEvento">
+  <div class="modal" style="max-width:740px;">
+    <div class="modal-title" id="modalAsasEventoTitulo">Registrar Evento</div>
+    <input type="hidden" id="aeEditId">
+    <div class="form-grid">
+      <div class="form-grid form-grid-2">
+        <div class="form-group"><label>Data do Evento</label><input type="date" id="aeData"></div>
+        <div class="form-group"><label>Local / Nome do Evento</label><input type="text" id="aeNome" placeholder="Opcional"></div>
+      </div>
+      <div class="form-group">
+        <label>Entidade que recebeu os alimentos</label>
+        <input type="text" id="aeEntidade" list="aeEntidadesList" placeholder="Nome da entidade" autocomplete="off">
+        <datalist id="aeEntidadesList"></datalist>
+      </div>
+      <div class="form-grid form-grid-2">
+        <div class="form-group"><label>Alimentos arrecadados</label><input type="number" id="aeAlimQtd" min="0" step="0.01" placeholder="0"></div>
+        <div class="form-group"><label>Unidade</label>
+          <select id="aeAlimUn"><option value="kg">kg</option><option value="un">itens / unidades</option><option value="cestas">cestas básicas</option></select>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:1rem;">
+        <div class="flex-between mb-2">
+          <div class="section-lbl" style="margin:0;">🌿 Terapeutas participantes</div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="aeNovoTerapeuta()">+ Novo terapeuta</button>
+        </div>
+        <div class="seg-group" id="aeTerapeutasChips"></div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:1rem;">
+        <div class="flex-between mb-2">
+          <div class="section-lbl" style="margin:0;">👥 Pessoas atendidas</div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="aeAdicionarPessoa()">+ Adicionar pessoa</button>
+        </div>
+        <div id="aeAtendList"></div>
+        <div class="stat-card mt-2" style="padding:.75rem 1rem;background:var(--gold-pale);">
+          <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+            <div><div class="stat-label">Pessoas</div><div class="stat-value" id="aeResPessoas" style="font-size:1.4rem;">0</div></div>
+            <div><div class="stat-label">Atendimentos</div><div class="stat-value" id="aeResAtend" style="font-size:1.4rem;">0</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group"><label>Observações</label><textarea id="aeObs" style="min-height:50px;"></textarea></div>
+    </div>
+    <div class="flex-end gap-1 mt-3">
+      <button class="btn btn-ghost" onclick="fecharModal('modalAsasEvento')">Cancelar</button>
+      <button class="btn btn-primary" onclick="salvarAsasEvento()">✦ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ASAS · DETALHE EVENTO -->
+<div class="modal-overlay" id="modalAsasDetalhe">
+  <div class="modal" style="max-width:700px;">
+    <input type="hidden" id="adId">
+    <div class="modal-title" id="modalAsasDetalheTitulo">Evento</div>
+    <div id="modalAsasDetalheConteudo"></div>
+    <div class="flex-end gap-1 mt-3">
+      <button class="btn btn-ghost" onclick="fecharModal('modalAsasDetalhe')">Fechar</button>
+      <button class="btn btn-secondary" onclick="fecharModal('modalAsasDetalhe');abrirModalAsasEvento(document.getElementById('adId').value)">✏️ Editar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ASAS · TERAPEUTA -->
+<div class="modal-overlay" id="modalTerapeuta">
+  <div class="modal">
+    <div class="modal-title" id="modalTerapeutaTitulo">Novo Terapeuta</div>
+    <input type="hidden" id="mTerId">
+    <div class="form-grid">
+      <div class="form-group"><label>Nome Completo</label><input type="text" id="mTerNome" placeholder="Nome do terapeuta"></div>
+      <div class="form-grid form-grid-2">
+        <div class="form-group"><label>WhatsApp</label><input type="tel" id="mTerWpp" placeholder="(41) 99999-9999"></div>
+        <div class="form-group"><label>E-mail</label><input type="email" id="mTerEmail" placeholder="email@exemplo.com"></div>
+      </div>
+      <div class="form-group"><label>Terapias que realiza</label><div class="seg-group" id="segTerTerapias"></div></div>
+      <div class="form-group"><label>Observações</label><textarea id="mTerObs"></textarea></div>
+    </div>
+    <div class="flex-end gap-1 mt-3">
+      <button class="btn btn-ghost" onclick="fecharModal('modalTerapeuta')">Cancelar</button>
+      <button class="btn btn-primary" onclick="salvarTerapeuta()">Salvar</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL CLIENTE -->
 <div class="modal-overlay" id="modalCliente">
   <div class="modal" style="max-width:580px;">
@@ -573,13 +758,19 @@ tr:hover td{background:rgba(245,237,214,.2);}
     <input type="hidden" id="mCliId">
     <div class="form-grid">
       <div class="form-group"><label>Nome Completo</label><input type="text" id="mCliNome" placeholder="Nome completo"></div>
-      <div class="form-grid form-grid-2">
+      <div class="form-grid form-grid-2" id="mCliRowNascCidade">
         <div class="form-group"><label>Data de Nascimento</label><input type="date" id="mCliNasc"></div>
         <div class="form-group"><label>Cidade</label><input type="text" id="mCliCidade" placeholder="Ex: Curitiba – PR"></div>
       </div>
       <div class="form-grid form-grid-2">
         <div class="form-group"><label>WhatsApp</label><input type="tel" id="mCliWpp" placeholder="(41) 99999-9999"></div>
         <div class="form-group"><label>E-mail</label><input type="email" id="mCliEmail" placeholder="email@exemplo.com"></div>
+      </div>
+      <div class="form-group"><label>Projeto</label>
+        <div class="seg-group" id="segCliProjetos">
+          <button type="button" class="seg-btn" data-val="flyup" onclick="toggleProjetoCli('flyup')">✦ Fly Up</button>
+          <button type="button" class="seg-btn" data-val="asas" onclick="toggleProjetoCli('asas')">🕊 Asas do Bem</button>
+        </div>
       </div>
       <div class="form-group"><label>Observações / Notas</label><textarea id="mCliObs" placeholder="Alergias, preferências, indicação..."></textarea></div>
     </div>
@@ -862,12 +1053,15 @@ async function logout() {
 }
 
 async function iniciarApp() {
+  let salvo = 'flyup';
+  try { salvo = localStorage.getItem('flyup_ui_projeto') || 'flyup'; } catch(e) {}
+  aplicarProjeto(salvo);
   await seedInicial();
   await migrarPrecos2026();
   await populateServicoSelects();
   await carregarClientes();
   initRegistro();
-  renderDashboard();
+  if (projetoAtual === 'asas') goTo('asas-dashboard'); else renderDashboard();
 }
 
 
@@ -978,18 +1172,48 @@ function goTo(page) {
   if (page==='loja')       renderLoja();
   if (page==='clientes')   renderClientes();
   if (page==='saidas')     renderSaidas();
+  if (page==='asas-dashboard')  renderAsasDashboard();
+  if (page==='asas-eventos')    renderAsasEventos();
+  if (page==='asas-terapeutas') renderAsasTerapeutas();
+}
+
+// ── PROJETOS (Fly Up / Asas do Bem) ──
+let projetoAtual = 'flyup', _filtroCli = 'flyup';
+const projetosDe = c => (c && Array.isArray(c.projetos) && c.projetos.length) ? c.projetos : ['flyup'];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function aplicarProjeto(p) {
+  projetoAtual = p === 'asas' ? 'asas' : 'flyup';
+  try { localStorage.setItem('flyup_ui_projeto', projetoAtual); } catch(e) {}
+  document.body.classList.toggle('modo-asas', projetoAtual === 'asas');
+  document.getElementById('logoText').textContent = projetoAtual === 'asas' ? 'ASAS DO BEM' : 'FLY UP';
+  document.title = projetoAtual === 'asas' ? 'Asas do Bem — Fly Up' : 'Fly Up — Gestão';
+  setSeg('segProjeto', projetoAtual);
+  _filtroCli = projetoAtual;
+  setSeg('segCliFiltro', _filtroCli);
+}
+function trocarProjeto(p) {
+  aplicarProjeto(p);
+  closeMobileNav();
+  goTo(p === 'asas' ? 'asas-dashboard' : 'dashboard');
+}
+function setFiltroCli(v) {
+  _filtroCli = v;
+  setSeg('segCliFiltro', v);
+  renderClientes();
 }
 
 // ── CLIENTES ──
-let _todosClientes = [];
+let _todosClientes = [], _clientesFlyup = [];
 async function carregarClientes() {
   _todosClientes = await dbGetAll('clientes');
   _todosClientes.sort((a,b)=>(a.nome||'').localeCompare(b.nome||''));
+  _clientesFlyup = _todosClientes.filter(c => projetosDe(c).includes('flyup'));
 }
 function filtrarClienteDropdown() {
   const q=(document.getElementById('regClienteSearch').value||'').toLowerCase().trim();
   const dd=document.getElementById('regClienteDD');
-  const lista=q?_todosClientes.filter(c=>(c.nome||'').toLowerCase().includes(q)):_todosClientes.slice(0,20);
+  const lista=q?_clientesFlyup.filter(c=>(c.nome||'').toLowerCase().includes(q)):_clientesFlyup.slice(0,20);
   if(!lista.length){dd.innerHTML=`<div style="padding:.6rem 1rem;font-size:.82rem;color:var(--taupe);">Nenhum cliente encontrado.</div>`;dd.style.display='block';return;}
   dd.innerHTML=lista.map(c=>`<div onclick="selecionarClienteReg('${c.id}','${(c.nome||'').replace(/'/g,"\\'")}')"
     style="padding:.55rem 1rem;cursor:pointer;font-size:.85rem;border-bottom:1px solid var(--border);"
@@ -1013,31 +1237,39 @@ function limparClienteReg(){
 }
 async function renderClientes() {
   showLoading();
-  const [clientes, atendimentos, eventos, vendas] = await Promise.all([
-    dbGetAll('clientes'), dbGetAll('atendimentos'), dbGetAll('eventos'), dbGetAll('vendas')
+  const [clientes, atendimentos, eventos, vendas, asasEventos] = await Promise.all([
+    dbGetAll('clientes'), dbGetAll('atendimentos'), dbGetAll('eventos'), dbGetAll('vendas'), dbGetAll('asas_eventos')
   ]);
   hideLoading();
+  setSeg('segCliFiltro', _filtroCli);
   const q = (document.getElementById('filtroCliente')?.value||'').toLowerCase();
+  const qDig = q.replace(/\D/g,'');
   const hoje = new Date(), mm = String(hoje.getMonth()+1).padStart(2,'0'), dd = String(hoje.getDate()).padStart(2,'0');
-  const anivHoje = clientes.filter(c => c.nasc && c.nasc.slice(5) === `${mm}-${dd}`);
+  const visiveis = clientes.filter(c => _filtroCli==='todos' || projetosDe(c).includes(_filtroCli));
+  const anivHoje = visiveis.filter(c => c.nasc && c.nasc.slice(5) === `${mm}-${dd}`);
   const alert = document.getElementById('aniversariosAlert');
   if (anivHoje.length) {
     alert.innerHTML = `<div class="cliente-aniversario mb-3">🎂 <strong>Aniversariante${anivHoje.length>1?'s':''} hoje:</strong> ${anivHoje.map(c=>`<span style="font-weight:600;color:var(--gold);">${c.nome}</span>`).join(', ')}</div>`;
   } else { alert.innerHTML=''; }
-  const lista = clientes.filter(c => {
+  const lista = visiveis.filter(c => {
     if (!q) return true;
-    return (c.nome||'').toLowerCase().includes(q)||(c.cidade||'').toLowerCase().includes(q)||(c.email||'').toLowerCase().includes(q);
+    return (c.nome||'').toLowerCase().includes(q)||(c.cidade||'').toLowerCase().includes(q)||(c.email||'').toLowerCase().includes(q)
+      ||(qDig.length>=3 && (c.wpp||'').replace(/\D/g,'').includes(qDig));
   }).sort((a,b)=>(a.nome||'').localeCompare(b.nome||''));
   const grid = document.getElementById('clientesGrid');
   if (!lista.length) { grid.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-icon">👤</div><p>Nenhum cliente cadastrado.</p></div>`; return; }
   grid.innerHTML = lista.map(c => {
     const initials=(c.nome||'?').split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();
+    const isFly=projetosDe(c).includes('flyup'), isAsas=projetosDe(c).includes('asas');
+    const mostraFly=isFly&&_filtroCli!=='asas', mostraAsas=isAsas&&_filtroCli!=='flyup';
     const atenCount=atendimentos.filter(a=>a.clienteId===c.id).length;
     const devendoAten=atendimentos.filter(a=>a.clienteId===c.id&&a.pagamento==='apagar').reduce((s,a)=>s+(a.valor||0),0);
     const devendoEvs=eventos.reduce((s,e)=>{const p=(e.participantes_lista||[]).find(p=>p.clienteId===c.id&&p.pagamento==='apagar');return s+(p?+p.valor:0);},0);
     const devendoLoja=vendas.filter(v=>v.clienteId===c.id&&v.pagamento==='apagar').reduce((s,v)=>s+(v.receita||0),0);
     const devendo=devendoAten+devendoEvs+devendoLoja;
     const evCount=eventos.filter(e=>(e.participantes_lista||[]).some(p=>p.clienteId===c.id)).length;
+    const asasEvsC=asasEventos.filter(e=>(e.atendimentos||[]).some(a=>a.clienteId===c.id));
+    const asasAt=asasEvsC.reduce((s,e)=>s+(e.atendimentos||[]).filter(a=>a.clienteId===c.id).reduce((x,a)=>x+(a.terapias||[]).length,0),0);
     const idade=c.nasc?Math.floor((Date.now()-new Date(c.nasc))/(365.25*24*3600*1000)):null;
     const isAniv=c.nasc&&c.nasc.slice(5)===`${mm}-${dd}`;
     const wppNum=c.wpp?c.wpp.replace(/\D/g,''):'';
@@ -1046,7 +1278,7 @@ async function renderClientes() {
         <div class="cliente-avatar">${initials}</div>
         <div style="flex:1;min-width:0;">
           <div style="font-weight:600;font-size:.95rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.nome}${isAniv?' 🎂':''}</div>
-          <div style="font-size:.75rem;color:var(--taupe);">${c.cidade||''}${idade!==null?' · '+idade+' anos':''}</div>
+          <div style="font-size:.75rem;color:var(--taupe);">${c.cidade||''}${c.cidade&&idade!==null?' · ':''}${idade!==null?idade+' anos':''}</div>
         </div>
         <div style="display:flex;gap:.35rem;">
           ${c.wpp?`<a href="https://wa.me/55${wppNum}" target="_blank" onclick="event.stopPropagation()" class="btn btn-sm" style="background:#25D366;color:#fff;border:none;text-decoration:none;padding:.3rem .6rem;font-size:.65rem;">WPP</a>`:''}
@@ -1055,18 +1287,38 @@ async function renderClientes() {
         </div>
       </div>
       <div style="display:flex;gap:1rem;font-size:.78rem;color:var(--taupe);flex-wrap:wrap;">
-        <span>📋 ${atenCount} atend.</span><span>⭐ ${evCount} eventos</span>
-        ${devendo>0?`<span style="color:var(--red);font-weight:600;">🔴 ${fmtBRL(devendo)}</span>`:''}
+        ${mostraFly?`<span>📋 ${atenCount} atend.</span><span>⭐ ${evCount} eventos</span>${devendo>0?`<span style="color:var(--red);font-weight:600;">🔴 ${fmtBRL(devendo)}</span>`:''}`:''}
+        ${mostraAsas?`<span>🕊 ${asasAt} atend. Asas</span><span>📅 ${asasEvsC.length} eventos</span>`:''}
       </div>
+      ${_filtroCli==='todos'?`<div style="margin-top:.45rem;display:flex;gap:.3rem;">${isFly?'<span class="badge badge-green">Fly Up</span>':''}${isAsas?'<span class="badge badge-gold">Asas do Bem</span>':''}</div>`:''}
       ${c.wpp?`<div style="margin-top:.4rem;font-size:.75rem;color:var(--taupe);">📱 ${c.wpp}</div>`:''}
     </div>`;
   }).join('');
 }
 
-function abrirModalCliente(id) {
+let _cliProjetos = new Set(['flyup']), _clienteCallback = null;
+function renderCliProjetos() {
+  document.querySelectorAll('#segCliProjetos .seg-btn').forEach(b => {
+    b.classList.toggle('seg-active', _cliProjetos.has(b.dataset.val));
+  });
+  const soAsas = _cliProjetos.size===1 && _cliProjetos.has('asas');
+  document.getElementById('mCliRowNascCidade').style.display = soAsas ? 'none' : '';
+}
+function toggleProjetoCli(p) {
+  if (_cliProjetos.has(p)) { if (_cliProjetos.size > 1) _cliProjetos.delete(p); }
+  else _cliProjetos.add(p);
+  renderCliProjetos();
+}
+
+function abrirModalCliente(id, opts) {
+  opts = opts || {};
+  _clienteCallback = opts.callback || null;
   document.getElementById('modalClienteTitulo').textContent = id ? 'Editar Cliente' : 'Novo Cliente';
   document.getElementById('mCliId').value = id||'';
   ['mCliNome','mCliNasc','mCliCidade','mCliWpp','mCliEmail','mCliObs'].forEach(i=>document.getElementById(i).value='');
+  if (opts.nome) document.getElementById('mCliNome').value = opts.nome;
+  _cliProjetos = new Set(opts.projetos || [projetoAtual]);
+  renderCliProjetos();
   if (id) dbGetAll('clientes').then(list=>{
     const c=list.find(x=>x.id===id); if(!c)return;
     document.getElementById('mCliNome').value=c.nome||'';
@@ -1075,6 +1327,8 @@ function abrirModalCliente(id) {
     document.getElementById('mCliWpp').value=c.wpp||'';
     document.getElementById('mCliEmail').value=c.email||'';
     document.getElementById('mCliObs').value=c.obs||'';
+    _cliProjetos = new Set(projetosDe(c));
+    renderCliProjetos();
   });
   abrirModal('modalCliente');
 }
@@ -1087,11 +1341,13 @@ async function salvarCliente() {
     cidade:document.getElementById('mCliCidade').value.trim(),
     wpp:document.getElementById('mCliWpp').value.trim(),
     email:document.getElementById('mCliEmail').value.trim(),
-    obs:document.getElementById('mCliObs').value.trim()};
+    obs:document.getElementById('mCliObs').value.trim(),
+    projetos:[..._cliProjetos]};
   if (id) item.id=id;
-  showLoading(); await dbSave('clientes', item); hideLoading();
+  showLoading(); const saved = await dbSave('clientes', item); hideLoading();
   await carregarClientes();
   fecharModal('modalCliente');
+  if (_clienteCallback) { const cb=_clienteCallback; _clienteCallback=null; cb(saved); }
   if (currentPage==='clientes') renderClientes();
   toast(id?'Cliente atualizado.':'Cliente cadastrado!');
 }
@@ -1107,11 +1363,18 @@ async function excluirCliente(id, nome) {
 
 async function abrirPerfilCliente(clienteId) {
   showLoading();
-  const [clientes,atendimentos,servicos,eventos,vendas,produtos] = await Promise.all([
-    dbGetAll('clientes'),dbGetAll('atendimentos'),dbGetAll('servicos'),dbGetAll('eventos'),dbGetAll('vendas'),dbGetAll('produtos')
+  const [clientes,atendimentos,servicos,eventos,vendas,produtos,asasEventos] = await Promise.all([
+    dbGetAll('clientes'),dbGetAll('atendimentos'),dbGetAll('servicos'),dbGetAll('eventos'),dbGetAll('vendas'),dbGetAll('produtos'),dbGetAll('asas_eventos')
   ]);
   hideLoading();
   const c=clientes.find(x=>x.id===clienteId); if(!c) return;
+  const ehFly=projetosDe(c).includes('flyup'), ehAsas=projetosDe(c).includes('asas');
+  const asasHtml = ehAsas ? asasPerfilBloco(c, asasEventos) : '';
+  if (!ehFly) {
+    document.getElementById('modalPerfilConteudo').innerHTML = asasPerfilCabecalho(c) + asasHtml;
+    abrirModal('modalPerfilCliente');
+    return;
+  }
   const atenCliente=atendimentos.filter(a=>a.clienteId===clienteId).sort((a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora));
   const evsCliente=eventos.filter(e=>(e.participantes_lista||[]).some(p=>p.clienteId===clienteId));
   const vendasCliente=vendas.filter(v=>v.clienteId===clienteId).sort((a,b)=>b.data.localeCompare(a.data));
@@ -1278,7 +1541,7 @@ async function abrirPerfilCliente(clienteId) {
       </div>
     </div>`:''}`;
 
-  document.getElementById('modalPerfilConteudo').innerHTML=html;
+  document.getElementById('modalPerfilConteudo').innerHTML=html+asasHtml;
   abrirModal('modalPerfilCliente');
 }
 let editingServicoId = null;
@@ -1520,7 +1783,7 @@ function renderEvParticipantes() {
 function filtrarEvCliente(idx, q) {
   const dd = document.getElementById('evCliDD'+idx); if(!dd) return;
   const qL = q.toLowerCase().trim();
-  const lista = qL ? _todosClientes.filter(c=>(c.nome||'').toLowerCase().includes(qL)) : _todosClientes.slice(0,15);
+  const lista = qL ? _clientesFlyup.filter(c=>(c.nome||'').toLowerCase().includes(qL)) : _clientesFlyup.slice(0,15);
   if(!lista.length){dd.innerHTML=`<div style="padding:.5rem .8rem;font-size:.78rem;color:var(--taupe);">Nenhum encontrado</div>`;dd.style.display='block';return;}
   dd.innerHTML=lista.map(c=>`<div onclick="_evParticipantes[${idx}].clienteId='${c.id}';_evParticipantes[${idx}].clienteNome='${(c.nome||'').replace(/'/g,"\\'")}';renderEvParticipantes();"
     style="padding:.45rem .8rem;cursor:pointer;font-size:.82rem;border-bottom:1px solid var(--border);"
@@ -1618,7 +1881,7 @@ async function excluirProduto(id){if(!confirm('Excluir?'))return;showLoading();a
 function filtrarClienteVenda() {
   const q=(document.getElementById('vClienteSearch').value||'').toLowerCase().trim();
   const dd=document.getElementById('vClienteDD');
-  const lista=q?_todosClientes.filter(c=>(c.nome||'').toLowerCase().includes(q)):_todosClientes.slice(0,15);
+  const lista=q?_clientesFlyup.filter(c=>(c.nome||'').toLowerCase().includes(q)):_clientesFlyup.slice(0,15);
   if(!lista.length){dd.innerHTML=`<div style="padding:.6rem 1rem;font-size:.82rem;color:var(--taupe);">Nenhum cliente encontrado.</div>`;dd.style.display='block';return;}
   dd.innerHTML=lista.map(c=>`<div onclick="selecionarClienteVenda('${c.id}','${c.nome.replace(/'/g,"\\'")}')"
     style="padding:.55rem 1rem;cursor:pointer;font-size:.85rem;border-bottom:1px solid var(--border);"
@@ -1988,6 +2251,7 @@ async function renderCalendario(){
   const anivByDay={};
   clientes.forEach(c=>{
     if(!c.nasc) return;
+    if(!projetosDe(c).includes('flyup')) return;
     const parts=c.nasc.split('-');if(parts.length<3)return;
     const nascMes=+parts[1]-1, nascDia=+parts[2];
     if(nascMes===calMonth){
@@ -2018,7 +2282,7 @@ async function calSelectDay(ds){
   const[atendimentos,servicos,eventos,clientes]=await Promise.all([dbGetAll('atendimentos'),dbGetAll('servicos'),dbGetAll('eventos'),dbGetAll('clientes')]);
   const aten=atendimentos.filter(a=>a.data===ds),evs=eventos.filter(e=>e.data===ds);
   const parts=ds.split('-');const diaMes=`${parts[1]}-${parts[2]}`;
-  const anivs=clientes.filter(c=>c.nasc&&c.nasc.slice(5)===diaMes);
+  const anivs=clientes.filter(c=>c.nasc&&c.nasc.slice(5)===diaMes&&projetosDe(c).includes('flyup'));
   const detail=document.getElementById('calDayDetail');
   if(!aten.length&&!evs.length&&!anivs.length){detail.style.display='none';return;}
   const[y,m,d]=ds.split('-');
@@ -2190,6 +2454,439 @@ async function migrarPrecos2026(){
   });
   if (atualizacoes.length) await Promise.all(atualizacoes);
   await dbSave('config_flags', {id:FLAG_ID, aplicadoEm:new Date().toISOString()});
+}
+
+// ═══════════════ ASAS DO BEM ═══════════════
+const ASAS_TERAPIAS = [
+  {id:'apometria', nome:'Apometria',       icon:'🌀', cor:'badge-purple'},
+  {id:'reiki',     nome:'Reiki',           icon:'✋', cor:'badge-gold'},
+  {id:'benzimento',nome:'Benzimento',      icon:'🌿', cor:'badge-green'},
+  {id:'auriculo',  nome:'Auriculoterapia', icon:'👂', cor:'badge-blue'},
+  {id:'reflexo',   nome:'Reflexologia',    icon:'🦶', cor:'badge-brown'},
+  {id:'baralho',   nome:'Baralho',         icon:'🃏', cor:'badge-rose'},
+];
+const ASAS_CORES = ['#7B5EA7','#C9A84C','#647746','#4A7BB5','#776b5f','#C0587F'];
+const ALIM_UN = {kg:'kg', un:'itens', cestas:'cestas'};
+
+const terapiaInfo = id => ASAS_TERAPIAS.find(t=>t.id===id);
+const terapiaBadge = id => { const t=terapiaInfo(id); return t?`<span class="badge ${t.cor}">${t.icon} ${t.nome}</span>`:''; };
+function fmtAlim(a){
+  const p=Object.entries(a||{}).filter(([,v])=>v>0).map(([u,v])=>v.toLocaleString('pt-BR',{maximumFractionDigits:2})+' '+(ALIM_UN[u]||u));
+  return p.length?p.join(' · '):'—';
+}
+const fmtAlimEvento = e => fmtAlim({[e.alimentosUn||'kg']:+e.alimentosQtd||0});
+const csvCell = v => '"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+
+// Contabiliza pessoas (únicas) e atendimentos (1 por pessoa × terapia)
+function asasCalc(evs){
+  const pessoas=new Map(), porTerapia={}, alim={}, terapIds=new Set();
+  ASAS_TERAPIAS.forEach(t=>porTerapia[t.id]=0);
+  let atend=0;
+  evs.forEach(e=>{
+    (e.atendimentos||[]).forEach(a=>{
+      const key=a.clienteId||('nome:'+(a.clienteNome||''));
+      if(!pessoas.has(key)) pessoas.set(key,new Set());
+      pessoas.get(key).add(e.id);
+      (a.terapias||[]).forEach(t=>{porTerapia[t]=(porTerapia[t]||0)+1;atend++;});
+    });
+    const q=+e.alimentosQtd||0;
+    if(q>0){const u=e.alimentosUn||'kg';alim[u]=(alim[u]||0)+q;}
+    (e.terapeutas||[]).forEach(t=>terapIds.add(t.id));
+  });
+  return {pessoas,porTerapia,atend,alim,terapIds};
+}
+
+// ── Perfil do cliente (parte Asas) ──
+function asasPerfilCabecalho(c){
+  const wppNum=c.wpp?c.wpp.replace(/\D/g,''):'';
+  const initials=(c.nome||'?').split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  return `<div style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;">
+      <div class="cliente-avatar" style="width:56px;height:56px;font-size:1.5rem;flex-shrink:0;">${esc(initials)}</div>
+      <div style="flex:1;min-width:160px;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--green);font-weight:300;">${esc(c.nome)}</div>
+        <div style="font-size:.8rem;color:var(--taupe);">${c.wpp?`📱 ${esc(c.wpp)}  `:''}${c.email?`✉️ ${esc(c.email)}`:''}</div>
+        <div style="margin-top:.35rem;">${projetosDe(c).includes('flyup')?'<span class="badge badge-green">Fly Up</span> ':''}<span class="badge badge-gold">Asas do Bem</span></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--border);">
+      ${c.wpp?`<a href="https://wa.me/55${wppNum}" target="_blank" class="btn btn-sm" style="background:#25D366;color:#fff;border:none;text-decoration:none;font-weight:600;">📱 WhatsApp</a>`:''}
+      <button class="btn btn-ghost btn-sm" onclick="fecharModal('modalPerfilCliente');abrirModalCliente('${c.id}')">✏️ Editar</button>
+      <button class="btn btn-danger btn-sm" style="margin-left:auto;" onclick="excluirCliente('${c.id}','${(c.nome||'').replace(/'/g,"\\'")}')">🗑️ Excluir</button>
+    </div>`;
+}
+function asasPerfilBloco(c, asasEventos){
+  const evs=asasEventos.filter(e=>(e.atendimentos||[]).some(a=>a.clienteId===c.id)).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+  const linhas=evs.map(e=>({e,a:(e.atendimentos||[]).filter(x=>x.clienteId===c.id).flatMap(x=>x.terapias||[])}));
+  const total=linhas.reduce((s,l)=>s+l.a.length,0);
+  const terapiasUn=[...new Set(linhas.flatMap(l=>l.a))];
+  return `<div class="card mt-3" style="padding:1rem;">
+    <div style="font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);font-weight:600;margin-bottom:.75rem;">🕊 Projeto Asas do Bem</div>
+    <div style="display:flex;gap:.5rem;margin-bottom:.9rem;flex-wrap:wrap;">
+      <div style="text-align:center;flex:1;background:var(--gold-pale);border-radius:6px;padding:.5rem;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:#8B6914;">${evs.length}</div><div style="font-size:.62rem;color:var(--taupe);text-transform:uppercase;letter-spacing:.08em;">Eventos</div></div>
+      <div style="text-align:center;flex:1;background:var(--green-pale);border-radius:6px;padding:.5rem;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--green);">${total}</div><div style="font-size:.62rem;color:var(--taupe);text-transform:uppercase;letter-spacing:.08em;">Atendimentos</div></div>
+      <div style="text-align:center;flex:1;background:#F0EAF8;border-radius:6px;padding:.5rem;"><div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--purple);">${terapiasUn.length}</div><div style="font-size:.62rem;color:var(--taupe);text-transform:uppercase;letter-spacing:.08em;">Terapias</div></div>
+    </div>
+    ${linhas.length?linhas.map(l=>`<div style="display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid rgba(226,217,204,.4);flex-wrap:wrap;">
+      <span style="font-size:.72rem;color:var(--taupe);min-width:70px;">${fmtDate(l.e.data)}</span>
+      <span style="font-size:.82rem;font-weight:500;flex:1;min-width:120px;">${esc(l.e.nome||l.e.entidade||'Evento Asas do Bem')}</span>
+      <span style="display:flex;gap:.3rem;flex-wrap:wrap;">${l.a.map(terapiaBadge).join('')}</span></div>`).join('')
+      :'<p style="color:var(--taupe);font-size:.82rem;">Ainda sem atendimentos registrados.</p>'}
+  </div>`;
+}
+
+// ── TERAPEUTAS ──
+let _terapeutas=[], _terTerapias=new Set(), _terCallback=null;
+async function carregarTerapeutas(){
+  _terapeutas=(await dbGetAll('asas_terapeutas')).sort((a,b)=>(a.nome||'').localeCompare(b.nome||''));
+}
+function renderTerChips(){
+  document.getElementById('segTerTerapias').innerHTML=ASAS_TERAPIAS.map(t=>`<button type="button" class="seg-btn${_terTerapias.has(t.id)?' seg-active':''}" onclick="toggleTerTerapia('${t.id}')">${t.icon} ${t.nome}</button>`).join('');
+}
+function toggleTerTerapia(id){ if(_terTerapias.has(id))_terTerapias.delete(id); else _terTerapias.add(id); renderTerChips(); }
+function abrirModalTerapeuta(id,opts){
+  opts=opts||{};
+  _terCallback=opts.callback||null;
+  document.getElementById('modalTerapeutaTitulo').textContent=id?'Editar Terapeuta':'Novo Terapeuta';
+  document.getElementById('mTerId').value=id||'';
+  ['mTerNome','mTerWpp','mTerEmail','mTerObs'].forEach(i=>document.getElementById(i).value='');
+  _terTerapias=new Set(); renderTerChips();
+  if(id) dbGetAll('asas_terapeutas').then(list=>{
+    const t=list.find(x=>x.id===id); if(!t) return;
+    document.getElementById('mTerNome').value=t.nome||'';
+    document.getElementById('mTerWpp').value=t.wpp||'';
+    document.getElementById('mTerEmail').value=t.email||'';
+    document.getElementById('mTerObs').value=t.obs||'';
+    _terTerapias=new Set(t.terapias||[]); renderTerChips();
+  });
+  abrirModal('modalTerapeuta');
+}
+async function salvarTerapeuta(){
+  const nome=document.getElementById('mTerNome').value.trim();
+  if(!nome){toast('Informe o nome do terapeuta.',false);return;}
+  const id=document.getElementById('mTerId').value;
+  const item={nome,wpp:document.getElementById('mTerWpp').value.trim(),email:document.getElementById('mTerEmail').value.trim(),
+    obs:document.getElementById('mTerObs').value.trim(),terapias:[..._terTerapias]};
+  if(id) item.id=id;
+  showLoading(); const saved=await dbSave('asas_terapeutas',item); hideLoading();
+  fecharModal('modalTerapeuta');
+  if(_terCallback){const cb=_terCallback;_terCallback=null;cb(saved);}
+  if(currentPage==='asas-terapeutas') renderAsasTerapeutas();
+  toast(id?'Terapeuta atualizado.':'Terapeuta cadastrado!');
+}
+async function excluirTerapeuta(id){
+  if(!confirm('Excluir este terapeuta?\n\nEventos já registrados continuam mostrando o nome dele.')) return;
+  showLoading(); await dbDelete('asas_terapeutas',id); hideLoading(); renderAsasTerapeutas(); toast('Removido.');
+}
+async function renderAsasTerapeutas(){
+  showLoading();
+  const [ters,evs]=await Promise.all([dbGetAll('asas_terapeutas'),dbGetAll('asas_eventos')]);
+  hideLoading();
+  const grid=document.getElementById('asasTerapeutasGrid');
+  if(!ters.length){grid.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🌿</div><p>Nenhum terapeuta cadastrado.</p></div>`;return;}
+  grid.innerHTML=ters.sort((a,b)=>(a.nome||'').localeCompare(b.nome||'')).map(t=>{
+    const n=evs.filter(e=>(e.terapeutas||[]).some(x=>x.id===t.id)).length;
+    const wn=t.wpp?t.wpp.replace(/\D/g,''):'';
+    return `<div class="store-card"><div class="store-card-name">${esc(t.nome)}</div>
+      <div style="display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.6rem;">${(t.terapias||[]).map(terapiaBadge).join('')||'<span style="font-size:.75rem;color:var(--taupe);">Terapias não informadas</span>'}</div>
+      <div style="font-size:.78rem;color:var(--taupe);margin-bottom:.2rem;">📅 ${n} evento(s)</div>
+      ${t.wpp?`<div style="font-size:.78rem;color:var(--taupe);">📱 ${esc(t.wpp)}</div>`:''}
+      ${t.email?`<div style="font-size:.78rem;color:var(--taupe);">✉️ ${esc(t.email)}</div>`:''}
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem;">
+        ${t.wpp?`<a href="https://wa.me/55${wn}" target="_blank" class="btn btn-sm" style="background:#25D366;color:#fff;border:none;text-decoration:none;">WPP</a>`:''}
+        <button class="btn btn-ghost btn-sm" onclick="abrirModalTerapeuta('${t.id}')">Editar</button>
+        <button class="btn btn-danger" onclick="excluirTerapeuta('${t.id}')">✕</button>
+      </div></div>`;
+  }).join('');
+}
+
+// ── MODAL EVENTO ASAS ──
+let _aeAtend=[], _aeTerapeutas=new Set();
+function renderAeTerapeutas(){
+  const el=document.getElementById('aeTerapeutasChips');
+  el.innerHTML=_terapeutas.length
+    ? _terapeutas.map(t=>`<button type="button" class="seg-btn${_aeTerapeutas.has(t.id)?' seg-green':''}" onclick="aeToggleTerapeuta('${t.id}')">${esc(t.nome)}</button>`).join('')
+    : '<span style="font-size:.8rem;color:var(--taupe);">Nenhum terapeuta cadastrado — use “+ Novo terapeuta”.</span>';
+}
+function aeToggleTerapeuta(id){ if(_aeTerapeutas.has(id))_aeTerapeutas.delete(id); else _aeTerapeutas.add(id); renderAeTerapeutas(); }
+function aeNovoTerapeuta(){
+  abrirModalTerapeuta(null,{callback:t=>{
+    _terapeutas.push(t); _terapeutas.sort((a,b)=>(a.nome||'').localeCompare(b.nome||''));
+    _aeTerapeutas.add(t.id); renderAeTerapeutas();
+  }});
+}
+function aeResumo(){
+  const validos=_aeAtend.filter(r=>r.clienteId);
+  document.getElementById('aeResPessoas').textContent=new Set(validos.map(r=>r.clienteId)).size;
+  document.getElementById('aeResAtend').textContent=validos.reduce((s,r)=>s+r.terapias.length,0);
+}
+function renderAeAtend(){
+  const el=document.getElementById('aeAtendList');
+  if(!_aeAtend.length){el.innerHTML='<div style="color:var(--taupe);font-size:.82rem;padding:.5rem 0;">Nenhuma pessoa adicionada.</div>';aeResumo();return;}
+  el.innerHTML=_aeAtend.map((r,i)=>`
+    <div class="ae-row">
+      <div style="display:flex;gap:.5rem;align-items:flex-start;">
+        <div style="position:relative;flex:1;min-width:160px;">
+          <input type="text" placeholder="Buscar pessoa pelo nome ou WhatsApp..." value="${esc(r.digitado!==undefined?r.digitado:r.clienteNome)}" autocomplete="off"
+            oninput="aeFiltrarCliente(${i},this.value)" onfocus="aeFiltrarCliente(${i},this.value)"
+            onblur="setTimeout(()=>{const d=document.getElementById('aeCliDD${i}');if(d)d.style.display='none';},200)"
+            style="width:100%;font-size:.85rem;padding:.45rem .65rem;${r.clienteId?'border-color:var(--green);':''}">
+          <div id="aeCliDD${i}" class="ae-dd"></div>
+        </div>
+        <button type="button" class="btn btn-danger" style="padding:.3rem .6rem;" onclick="_aeAtend.splice(${i},1);renderAeAtend()">✕</button>
+      </div>
+      <div class="seg-group" style="margin-top:.5rem;">${ASAS_TERAPIAS.map(t=>`<button type="button" class="seg-btn${r.terapias.includes(t.id)?' seg-active':''}" onclick="aeToggleTerapia(${i},'${t.id}')">${t.icon} ${t.nome}</button>`).join('')}</div>
+    </div>`).join('');
+  aeResumo();
+}
+function aeAdicionarPessoa(){
+  _aeAtend.push({clienteId:'',clienteNome:'',digitado:'',terapias:[]});
+  renderAeAtend();
+  const ins=document.querySelectorAll('#aeAtendList input[type=text]');
+  if(ins.length) ins[ins.length-1].focus();
+}
+function aeToggleTerapia(i,t){
+  const r=_aeAtend[i]; if(!r) return;
+  const k=r.terapias.indexOf(t);
+  if(k>=0) r.terapias.splice(k,1); else r.terapias.push(t);
+  renderAeAtend();
+}
+function aeFiltrarCliente(i,q){
+  const r=_aeAtend[i]; if(!r) return;
+  r.digitado=q;
+  if(q!==r.clienteNome) r.clienteId='';
+  aeResumo();
+  const dd=document.getElementById('aeCliDD'+i); if(!dd) return;
+  const ql=q.toLowerCase().trim(), dig=ql.replace(/\D/g,'');
+  const base=ql?_todosClientes.filter(c=>(c.nome||'').toLowerCase().includes(ql)||(dig.length>=3&&(c.wpp||'').replace(/\D/g,'').includes(dig))):_todosClientes.slice(0,15);
+  const lista=base.slice(0,30);
+  const exato=ql&&_todosClientes.some(c=>(c.nome||'').toLowerCase().trim()===ql);
+  let html=lista.map(c=>`<div class="ae-dd-item" onclick="aeSelecionarCliente(${i},'${c.id}')"><span>${esc(c.nome)}</span><span class="ae-sub">${esc(c.wpp||c.cidade||'')}</span></div>`).join('');
+  if(ql&&!exato) html+=`<div class="ae-dd-item ae-dd-new" onclick="aeNovoCliente(${i})">+ Cadastrar “${esc(q.trim())}”</div>`;
+  if(!html) html='<div class="ae-dd-item" style="color:var(--taupe);">Digite o nome para buscar.</div>';
+  dd.innerHTML=html; dd.style.display='block';
+}
+function aeSelecionarCliente(i,id){
+  const c=_todosClientes.find(x=>x.id===id), r=_aeAtend[i]; if(!c||!r) return;
+  r.clienteId=c.id; r.clienteNome=c.nome||''; r.digitado=c.nome||'';
+  renderAeAtend();
+}
+function aeNovoCliente(i){
+  const r=_aeAtend[i]; if(!r) return;
+  abrirModalCliente(null,{nome:(r.digitado||'').trim(),projetos:['asas'],callback:c=>{
+    const row=_aeAtend[i]; if(!row) return;
+    row.clienteId=c.id; row.clienteNome=c.nome; row.digitado=c.nome;
+    renderAeAtend();
+  }});
+}
+async function abrirModalAsasEvento(id){
+  showLoading();
+  const [evs]=await Promise.all([dbGetAll('asas_eventos'), carregarTerapeutas(), carregarClientes()]);
+  hideLoading();
+  _aeAtend=[]; _aeTerapeutas=new Set();
+  ['aeNome','aeEntidade','aeAlimQtd','aeObs'].forEach(k=>document.getElementById(k).value='');
+  document.getElementById('aeData').value=new Date().toISOString().split('T')[0];
+  document.getElementById('aeAlimUn').value='kg';
+  document.getElementById('aeEditId').value='';
+  document.getElementById('modalAsasEventoTitulo').textContent=id?'Editar Evento':'Registrar Evento';
+  const ents=[...new Set(evs.map(e=>(e.entidade||'').trim()).filter(Boolean))].sort();
+  document.getElementById('aeEntidadesList').innerHTML=ents.map(n=>`<option value="${esc(n)}"></option>`).join('');
+  if(id){
+    const e=evs.find(x=>x.id===id);
+    if(e){
+      document.getElementById('aeEditId').value=e.id;
+      document.getElementById('aeData').value=e.data||'';
+      document.getElementById('aeNome').value=e.nome||'';
+      document.getElementById('aeEntidade').value=e.entidade||'';
+      document.getElementById('aeAlimQtd').value=e.alimentosQtd||'';
+      document.getElementById('aeAlimUn').value=e.alimentosUn||'kg';
+      document.getElementById('aeObs').value=e.obs||'';
+      _aeTerapeutas=new Set((e.terapeutas||[]).map(t=>t.id));
+      _aeAtend=(e.atendimentos||[]).map(a=>({clienteId:a.clienteId||'',clienteNome:a.clienteNome||'',digitado:a.clienteNome||'',terapias:[...(a.terapias||[])]}));
+    }
+  }
+  renderAeTerapeutas(); renderAeAtend();
+  abrirModal('modalAsasEvento');
+}
+
+async function salvarAsasEvento(){
+  const data=document.getElementById('aeData').value;
+  if(!data){toast('Informe a data do evento.',false);return;}
+  // valida pessoas
+  const merged=new Map();
+  for(let i=0;i<_aeAtend.length;i++){
+    const r=_aeAtend[i];
+    if(!r.clienteId && !(r.digitado||'').trim() && !r.terapias.length) continue; // linha vazia
+    if(!r.clienteId){toast(`Linha ${i+1}: selecione a pessoa na lista ou cadastre.`,false);return;}
+    if(!r.terapias.length){toast(`${r.clienteNome||'Linha '+(i+1)}: marque ao menos uma terapia.`,false);return;}
+    if(!merged.has(r.clienteId)) merged.set(r.clienteId,{clienteId:r.clienteId,clienteNome:r.clienteNome,terapias:[]});
+    r.terapias.forEach(t=>{const m=merged.get(r.clienteId);if(!m.terapias.includes(t))m.terapias.push(t);});
+  }
+  const atendimentos=[...merged.values()];
+  const editId=document.getElementById('aeEditId').value;
+  let orig=null;
+  if(editId) orig=(await dbGetAll('asas_eventos')).find(x=>x.id===editId)||null;
+  const terapeutas=[..._aeTerapeutas].map(id=>{
+    const t=_terapeutas.find(x=>x.id===id);
+    if(t) return {id:t.id,nome:t.nome};
+    const o=orig&&(orig.terapeutas||[]).find(x=>x.id===id);
+    return o?{id:o.id,nome:o.nome}:null;
+  }).filter(Boolean);
+  const item={
+    data,
+    nome:document.getElementById('aeNome').value.trim(),
+    entidade:document.getElementById('aeEntidade').value.trim(),
+    alimentosQtd:+document.getElementById('aeAlimQtd').value||0,
+    alimentosUn:document.getElementById('aeAlimUn').value||'kg',
+    terapeutas, atendimentos,
+    obs:document.getElementById('aeObs').value.trim()
+  };
+  if(editId) item.id=editId;
+  showLoading();
+  await dbSave('asas_eventos',item);
+  // garante que quem foi atendido apareça no filtro "Asas do Bem" dos clientes
+  for(const cid of merged.keys()){
+    const c=_todosClientes.find(x=>x.id===cid);
+    if(c && !projetosDe(c).includes('asas')) await dbSave('clientes',{...c,projetos:[...projetosDe(c),'asas']});
+  }
+  await carregarClientes();
+  hideLoading();
+  fecharModal('modalAsasEvento');
+  toast(editId?'Evento atualizado!':'Evento registrado!');
+  if(currentPage==='asas-eventos') renderAsasEventos();
+  if(currentPage==='asas-dashboard') renderAsasDashboard();
+  if(editId && document.getElementById('modalAsasDetalhe').classList.contains('open')) abrirAsasDetalhe(editId);
+}
+
+async function excluirAsasEvento(id){
+  if(!confirm('Excluir este evento?')) return;
+  showLoading(); await dbDelete('asas_eventos',id); hideLoading();
+  renderAsasEventos(); toast('Removido.');
+}
+
+async function renderAsasEventos(){
+  showLoading(); const evsAll=await dbGetAll('asas_eventos'); hideLoading();
+  const mes=document.getElementById('asasEvMes')?.value||'';
+  const lista=evsAll.filter(e=>!mes||(e.data||'').startsWith(mes)).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+  const tbody=document.getElementById('tbodyAsasEventos');
+  if(!lista.length){tbody.innerHTML=`<tr><td colspan="8"><div class="empty"><div class="empty-icon">🕊</div><p>Nenhum evento registrado.</p></div></td></tr>`;return;}
+  tbody.innerHTML=lista.map(e=>{
+    const c=asasCalc([e]);
+    return `<tr>
+      <td style="font-size:.8rem;">${fmtDate(e.data)}</td>
+      <td style="font-weight:500;cursor:pointer;" onclick="abrirAsasDetalhe('${e.id}')">${esc(e.nome)||'<span style="color:var(--taupe);">Evento Asas do Bem</span>'}</td>
+      <td style="font-size:.82rem;">${esc(e.entidade)||'—'}</td>
+      <td style="font-size:.82rem;">${(e.terapeutas||[]).length}</td>
+      <td style="font-size:.82rem;">${c.pessoas.size}</td>
+      <td style="font-weight:600;color:var(--green);">${c.atend}</td>
+      <td style="font-size:.82rem;">${fmtAlimEvento(e)}</td>
+      <td class="tag-actions">
+        <button class="btn btn-ghost btn-sm" onclick="abrirModalAsasEvento('${e.id}')">✏️</button>
+        <button class="btn btn-danger" onclick="excluirAsasEvento('${e.id}')">✕</button>
+      </td></tr>`;
+  }).join('');
+}
+
+async function abrirAsasDetalhe(id){
+  const [evs,clientes]=await Promise.all([dbGetAll('asas_eventos'),dbGetAll('clientes')]);
+  const e=evs.find(x=>x.id===id); if(!e) return;
+  const c=asasCalc([e]);
+  document.getElementById('adId').value=e.id;
+  document.getElementById('modalAsasDetalheTitulo').textContent=e.nome||'Evento Asas do Bem';
+  const atend=(e.atendimentos||[]).slice().sort((a,b)=>(a.clienteNome||'').localeCompare(b.clienteNome||''));
+  document.getElementById('modalAsasDetalheConteudo').innerHTML=`
+    <div style="font-size:.82rem;color:var(--taupe);margin-bottom:1rem;">📅 ${fmtDate(e.data)}${e.entidade?` · 🤲 ${esc(e.entidade)}`:''}${(+e.alimentosQtd||0)>0?` · 🥫 ${fmtAlimEvento(e)}`:''}</div>
+    <div class="stats-grid" style="margin-bottom:1rem;">
+      <div class="stat-card"><div class="stat-label">Pessoas</div><div class="stat-value">${c.pessoas.size}</div></div>
+      <div class="stat-card"><div class="stat-label">Atendimentos</div><div class="stat-value">${c.atend}</div></div>
+    </div>
+    <div class="section-lbl">Por terapia</div>
+    <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem;">${ASAS_TERAPIAS.filter(t=>c.porTerapia[t.id]>0).map(t=>`<span class="badge ${t.cor}">${t.icon} ${t.nome} · ${c.porTerapia[t.id]}</span>`).join('')||'<span style="font-size:.8rem;color:var(--taupe);">Sem atendimentos.</span>'}</div>
+    <div class="section-lbl">Terapeutas</div>
+    <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem;">${(e.terapeutas||[]).map(t=>`<span class="badge badge-green">${esc(t.nome)}</span>`).join('')||'<span style="font-size:.8rem;color:var(--taupe);">Nenhum informado.</span>'}</div>
+    <div class="section-lbl">Pessoas atendidas</div>
+    ${atend.length?`<div class="table-wrap"><table><thead><tr><th>Pessoa</th><th>Terapias</th></tr></thead><tbody>
+      ${atend.map(a=>{const cli=clientes.find(x=>x.id===a.clienteId);return `<tr><td>${cli?`<span style="color:var(--green);font-weight:500;cursor:pointer;" onclick="fecharModal('modalAsasDetalhe');abrirPerfilCliente('${cli.id}')">${esc(cli.nome)}</span>`:esc(a.clienteNome)}</td><td><div style="display:flex;gap:.3rem;flex-wrap:wrap;">${(a.terapias||[]).map(terapiaBadge).join('')}</div></td></tr>`;}).join('')}
+    </tbody></table></div>`:'<p style="color:var(--taupe);font-size:.85rem;">Sem pessoas registradas.</p>'}
+    ${e.obs?`<div style="margin-top:1rem;font-size:.82rem;color:var(--taupe);">📝 ${esc(e.obs)}</div>`:''}`;
+  abrirModal('modalAsasDetalhe');
+}
+
+async function exportarAsasCSV(){
+  const evsAll=await dbGetAll('asas_eventos');
+  const mes=document.getElementById('asasEvMes')?.value||'';
+  const evs=evsAll.filter(e=>!mes||(e.data||'').startsWith(mes)).sort((a,b)=>(a.data||'').localeCompare(b.data||''));
+  const lines=['Data,Local/Evento,Entidade,Alimentos,Unidade,Terapeutas,Pessoas atendidas,Atendimentos'];
+  evs.forEach(e=>{
+    const c=asasCalc([e]);
+    lines.push([e.data,e.nome||'',e.entidade||'',e.alimentosQtd||0,ALIM_UN[e.alimentosUn||'kg'],(e.terapeutas||[]).map(t=>t.nome).join('; '),c.pessoas.size,c.atend].map(csvCell).join(','));
+  });
+  const blob=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=`asas-do-bem_${mes||'todos'}.csv`;a.click();URL.revokeObjectURL(url);toast('CSV exportado!');
+}
+
+// ── DASHBOARD ASAS ──
+let chartAsasTerapia, chartAsasEventos, chartAsasAlim;
+async function renderAsasDashboard(){
+  showLoading();
+  const [evsAll,terapeutas]=await Promise.all([dbGetAll('asas_eventos'),dbGetAll('asas_terapeutas')]);
+  hideLoading();
+  const mes=document.getElementById('asasMesFiltro')?.value||'';
+  const evs=(mes?evsAll.filter(e=>(e.data||'').startsWith(mes)):evsAll).slice().sort((a,b)=>(a.data||'').localeCompare(b.data||''));
+  const c=asasCalc(evs);
+  const nPessoas=c.pessoas.size;
+  const recorrentes=[...c.pessoas.values()].filter(s=>s.size>=2).length;
+  const entidades=new Set(evs.map(e=>(e.entidade||'').trim().toLowerCase()).filter(Boolean));
+  const dec=n=>n.toFixed(1).replace('.',',');
+  document.getElementById('asasStatsGrid').innerHTML=`
+    <div class="stat-card"><div class="stat-label">Eventos</div><div class="stat-value">${evs.length}</div><div class="stat-sub">${mes?'mês selecionado':'no total'}</div></div>
+    <div class="stat-card"><div class="stat-label">Pessoas Atendidas</div><div class="stat-value">${nPessoas}</div><div class="stat-sub">${recorrentes} em mais de um evento</div></div>
+    <div class="stat-card"><div class="stat-label">Atendimentos</div><div class="stat-value">${c.atend}</div><div class="stat-sub">${nPessoas?dec(c.atend/nPessoas):'0'} por pessoa</div></div>
+    <div class="stat-card"><div class="stat-label">Média por Evento</div><div class="stat-value">${evs.length?dec(c.atend/evs.length):'0'}</div><div class="stat-sub">atendimentos</div></div>
+    <div class="stat-card"><div class="stat-label">Alimentos Arrecadados</div><div class="stat-value" style="font-size:1.3rem;">${fmtAlim(c.alim)}</div><div class="stat-sub">${entidades.size} entidade(s)</div></div>
+    <div class="stat-card"><div class="stat-label">Terapeutas</div><div class="stat-value">${c.terapIds.size}</div><div class="stat-sub">${terapeutas.length} cadastrados</div></div>`;
+
+  const axis={grid:{color:'rgba(226,217,204,.4)'},ticks:{precision:0,font:{family:'Jost',size:10},color:'#776b5f'}};
+  const axisX={grid:{display:false},ticks:{font:{family:'Jost',size:10},color:'#776b5f'}};
+  if(chartAsasTerapia)chartAsasTerapia.destroy();
+  chartAsasTerapia=new Chart(document.getElementById('chartAsasTerapia'),{type:'bar',data:{labels:ASAS_TERAPIAS.map(t=>t.nome),datasets:[{data:ASAS_TERAPIAS.map(t=>c.porTerapia[t.id]||0),backgroundColor:ASAS_CORES,borderRadius:6,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:axis,y:{grid:{display:false},ticks:{font:{family:'Jost',size:11},color:'#776b5f'}}}}});
+
+  const ult=evs.slice(-8);
+  const lbl=e=>fmtDate(e.data).slice(0,5)+(e.nome?' · '+e.nome.slice(0,12):'');
+  const pessoasDe=e=>new Set((e.atendimentos||[]).map(a=>a.clienteId||a.clienteNome)).size;
+  const atendDe=e=>(e.atendimentos||[]).reduce((s,a)=>s+(a.terapias||[]).length,0);
+  if(chartAsasEventos)chartAsasEventos.destroy();
+  chartAsasEventos=new Chart(document.getElementById('chartAsasEventos'),{type:'bar',data:{labels:ult.map(lbl),datasets:[
+    {label:'Pessoas',data:ult.map(pessoasDe),backgroundColor:'rgba(100,119,70,.75)',borderRadius:6,borderSkipped:false},
+    {label:'Atendimentos',data:ult.map(atendDe),backgroundColor:'rgba(201,168,76,.85)',borderRadius:6,borderSkipped:false}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Jost',size:10},color:'#776b5f',boxWidth:12}}},scales:{x:axisX,y:axis}}});
+
+  if(chartAsasAlim)chartAsasAlim.destroy();
+  chartAsasAlim=new Chart(document.getElementById('chartAsasAlim'),{type:'bar',data:{labels:ult.map(lbl),datasets:[{data:ult.map(e=>+e.alimentosQtd||0),backgroundColor:'rgba(100,119,70,.75)',borderRadius:6,borderSkipped:false}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+fmtAlimEvento(ult[ctx.dataIndex])}}},scales:{x:axisX,y:{...axis,ticks:{...axis.ticks,precision:undefined}}}}});
+
+  const byEnt={};
+  evs.forEach(e=>{
+    const nome=(e.entidade||'').trim(); if(!nome) return;
+    const k=nome.toLowerCase();
+    if(!byEnt[k]) byEnt[k]={nome,n:0,alim:{}};
+    byEnt[k].n++;
+    const q=+e.alimentosQtd||0;
+    if(q>0){const u=e.alimentosUn||'kg';byEnt[k].alim[u]=(byEnt[k].alim[u]||0)+q;}
+  });
+  const entList=Object.values(byEnt).sort((a,b)=>b.n-a.n);
+  document.getElementById('asasEntidades').innerHTML=entList.length?entList.slice(0,6).map((x,i)=>`<div class="rank-item"><div class="rank-num">${i+1}</div><div class="rank-info"><div class="rank-name">${esc(x.nome)}</div><div class="rank-sub">${x.n} evento(s)</div></div><div class="rank-val">${fmtAlim(x.alim)}</div></div>`).join(''):`<div class="empty"><div class="empty-icon">🤲</div><p>Sem doações registradas</p></div>`;
+
+  const byTer={};
+  evs.forEach(e=>(e.terapeutas||[]).forEach(t=>{
+    if(!byTer[t.id]) byTer[t.id]={nome:terapeutas.find(x=>x.id===t.id)?.nome||t.nome,n:0};
+    byTer[t.id].n++;
+  }));
+  const terList=Object.values(byTer).sort((a,b)=>b.n-a.n);
+  document.getElementById('asasTopTerapeutas').innerHTML=terList.length?terList.slice(0,5).map((x,i)=>`<div class="rank-item"><div class="rank-num">${i+1}</div><div class="rank-info"><div class="rank-name">${esc(x.nome)}</div></div><div class="rank-val">${x.n} evento(s)</div></div>`).join(''):`<div class="empty"><div class="empty-icon">🌿</div><p>Sem dados</p></div>`;
+
+  const recentes=evs.slice(-5).reverse();
+  document.getElementById('asasUltimosEventos').innerHTML=recentes.length?recentes.map(e=>`<div class="rank-item" style="cursor:pointer;" onclick="abrirAsasDetalhe('${e.id}')"><div class="rank-info"><div class="rank-name">${esc(e.nome)||'Evento Asas do Bem'}</div><div class="rank-sub">${fmtDate(e.data)}${e.entidade?' · '+esc(e.entidade):''}</div></div><div class="rank-val" style="font-size:.78rem;text-align:right;">${pessoasDe(e)} pessoas<br>${atendDe(e)} atend.</div></div>`).join(''):`<div class="empty"><div class="empty-icon">📅</div><p>Nenhum evento ainda</p></div>`;
 }
 
 // ── INIT ──
